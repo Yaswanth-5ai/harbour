@@ -1,0 +1,3 @@
+Skipping image OS validation for hb__b79a6e83135fd05ac68314234baaebbe: docker inspect returned 1
+Collecting main service artifacts
+Trial log-report__fh5CzYL failed: No reward file found at jobs\2026-07-04__14-15-25\log-report__fh5CzYL\verifier\reward.txt or jobs\2026-07-04__14-15-25\log-report__fh5CzYL\verifier\reward.json

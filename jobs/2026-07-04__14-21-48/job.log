@@ -1,0 +1,26 @@
+Skipping image OS validation for hb__b79a6e83135fd05ac68314234baaebbe: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact '/app/report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Programs\Python\Python313\Lib\site-packages\harbor\trial\artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "C:\Users\dell\AppData\Local\Programs\Python\Python313\Lib\site-packages\harbor\environments\docker\docker.py", line 1019, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "C:\Users\dell\AppData\Local\Programs\Python\Python313\Lib\site-packages\harbor\environments\docker\docker.py", line 1004, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "C:\Users\dell\AppData\Local\Programs\Python\Python313\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 186, in download_file
+    await self._env._run_docker_compose_command(
+    ...<2 lines>...
+    )
+  File "C:\Users\dell\AppData\Local\Programs\Python\Python313\Lib\site-packages\harbor\environments\docker\docker.py", line 625, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__dkwfxvr__env --project-directory C:\Users\dell\Downloads\yaswanth\fix-task-broken\log-report\environment -f C:\Users\dell\AppData\Local\Temp\tmpwd3a3gqc\log-report__DKwfXvR__env-docker-compose-resources.json -f C:\Users\dell\AppData\Local\Programs\Python\Python313\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\dell\AppData\Local\Temp\tmp91i7ueiw\docker-compose-mounts.json -f C:\Users\dell\AppData\Local\Programs\Python\Python313\Lib\site-packages\harbor\environments\docker\docker-compose-egress-control.yaml -f C:\Users\dell\AppData\Local\Temp\tmpgqm35e99\docker-compose-egress-control-services.json cp main:/app/report.json jobs\2026-07-04__14-21-48\log-report__DKwfXvR\artifacts\app\report.json. Return code: 1. Stdout:  log-report__dkwfxvr__env-main-1 Copying log-report__dkwfxvr__env-main-1:/app/report.json to jobs\2026-07-04__14-21-48\log-report__DKwfXvR\artifacts\app\report.json
+Error response from daemon: Could not find the file /app/report.json in container f2a3982d53d77fc2d7e860c07a62e527cec48146f29fdde84220765f3e4d4480
+. Stderr: None. 
+Trial log-report__DKwfXvR failed: No reward file found at jobs\2026-07-04__14-21-48\log-report__DKwfXvR\verifier\reward.txt or jobs\2026-07-04__14-21-48\log-report__DKwfXvR\verifier\reward.json
+Exception RewardFileNotFoundError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached
